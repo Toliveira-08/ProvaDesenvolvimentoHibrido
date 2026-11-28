@@ -6,8 +6,8 @@ A equipe saiu e o app nao roda mais.
 
 ## Aluno
 
-- Nome:
-- Matricula:
+- Nome: Thiago Oliveira Gonçalves Soares
+- Matricula: 1250120429
 
 ## Como rodar
 
