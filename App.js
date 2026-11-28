@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import ListaScreen from './src/screens/ListaScreen';
 import DetalheScreen from './src/screens/DetalheScreen';;
 import { entrar } from './src/services/sessao';
+import { FavoritosProvider } from './src/context/FavoritosContext';
 
 const Stack = createNativeStackNavigator();
 
@@ -13,13 +14,15 @@ export default function App() {
     entrar('aluno@uva.br');
   }, []);
 
-  return (
-    <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen name="Lista" component={ListaScreen} options={{ title: 'Catálogo' }} />
-        <Stack.Screen name="Detalhe" component={DetalheScreen} />
-      </Stack.Navigator>
-      <StatusBar style="auto" />
-    </NavigationContainer>
+   return (
+    <FavoritosProvider>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Lista" component={ListaScreen} options={{ title: 'Catálogo' }} />
+          <Stack.Screen name="Detalhe" component={DetalheScreen} />
+        </Stack.Navigator>
+        <StatusBar style="auto" />
+      </NavigationContainer>
+    </FavoritosProvider>
   );
 }
