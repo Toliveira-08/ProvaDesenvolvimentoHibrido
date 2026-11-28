@@ -5,7 +5,7 @@ import { INTERVALO_ATUALIZACAO } from '../config';
 import { listarAvaliacoes } from '../services/avaliacoes';
 
 export default function DetalheScreen({ route }) {
-  const { produtoId } = route.params;
+  const { produtoId } = route.params || {};
   const [produto, setProduto] = useState(null);
   const [avaliacoes, setAvaliacoes] = useState([]);
 

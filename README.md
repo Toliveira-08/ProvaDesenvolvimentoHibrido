@@ -22,7 +22,9 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 | Arquivo | O que estava errado | Como corrigi |
 |---|---|---|
-| | | |
+| `App.js` | Importava `./src/screens/ProdutoScreen`, arquivo que nao existe (a tela se chama `DetalheScreen.js`). O bundle falhava com "Unable to resolve" e o app nao abria. | Corrigi o import e o `component` da rota "Detalhe" para `DetalheScreen`. |
+| `App.js` | O `FavoritosProvider` nao envolvia o app, entao `useFavoritos()` retornava `null` e a `ListaScreen` quebrava ("Cannot destructure property 'favoritos'"). Os favoritos tambem nao eram salvos/carregados. | Envolvi o `NavigationContainer` com `<FavoritosProvider>`. Agora os favoritos sao salvos no AsyncStorage e continuam depois de fechar e abrir. |
+| `ListaScreen.js` / `DetalheScreen.js` | A lista enviava o parametro `{ id }`, mas o detalhe lia `route.params.produtoId`, que vinha `undefined`, e o produto nao carregava. | Padronizei o nome: a lista envia `{ produtoId: item.id }` e o detalhe le `route.params \|\| {}` para nao quebrar sem parametros. |
 
 ## Questao 2 - Avaliacoes no Firebase
 
