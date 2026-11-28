@@ -6,10 +6,21 @@ import { useFavoritos } from '../context/FavoritosContext';
 export default function ListaScreen({ navigation }) {
   const [produtos, setProdutos] = useState([]);
   const { favoritos, alternarFavorito } = useFavoritos();
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState(null);
 
   useEffect(() => {
-    listarProdutos().then(setProdutos);
+    listarProdutos()
+      .then(setProdutos)
+      .catch((e) => {
+        console.error(e);
+        setErro('Não foi possível carregar os produtos. Verifique sua conexão.');
+      })
+      .finally(() => setCarregando(false));
   }, []);
+
+  if (carregando) return <Text style={styles.aviso}>Carregando...</Text>;
+  if (erro) return <Text style={styles.aviso}>{erro}</Text>;
 
   return (
     <FlatList
@@ -29,6 +40,7 @@ export default function ListaScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  aviso: { padding: 16, textAlign: 'center' },
   item: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#ddd' },
   titulo: { fontSize: 16, fontWeight: 'bold' },
 });
