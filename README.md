@@ -28,7 +28,9 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 ## Questao 2 - Avaliacoes no Firebase
 
-- ID do meu projeto Firebase:
+- ID do meu projeto Firebase: `prova-dh-thiago-oliveira`
+- Colecao `avaliacoes` no Cloud Firestore com os campos `produtoId` (numero), `nota` (1 a 5) e `comentario` (texto).
+- Regras: leitura liberada apenas na colecao `avaliacoes`; escrita bloqueada pelo app (as avaliacoes foram cadastradas pelo console).
 
 ## Questao 4 - Problemas escondidos
 
