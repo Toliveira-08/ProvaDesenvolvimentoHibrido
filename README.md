@@ -34,4 +34,5 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 | Arquivo | Problema | Risco | Como corrigi |
 |---|---|---|---|
-| | | | |
+| `src/screens/DetalheScreen.js` | O `setInterval` era criado no `useEffect` sem funcao de limpeza. Cada vez que a tela abria, um timer novo era criado e nunca parado (no print, varias requisicoes para `/products/1` se acumulando). | Robustez: vazamento de memoria, requisicoes infinitas e cada vez mais frequentes (consumo de bateria, dados e limite da API) e `setState` em tela ja desmontada. | Guardei o id do timer e retornei `() => clearInterval(intervalo)` no `useEffect`. |
+| `src/services/sessao.js` | O token de sessao (que inclui o e-mail do usuario) era salvo no `AsyncStorage`, que nao e criptografado (na web aparece em texto puro no Local Storage). | Seguranca: qualquer script na pagina (ex.: XSS) ou pessoa com acesso ao dispositivo pode ler e roubar o token e o e-mail, sequestrando a sessao. | No celular passei a usar o `expo-secure-store` (armazenamento criptografado, ja estava no `package.json`); na web, onde o SecureStore nao existe, o token fica so em memoria e nao e gravado no Local Storage. |

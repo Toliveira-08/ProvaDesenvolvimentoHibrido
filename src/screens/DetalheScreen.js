@@ -10,13 +10,16 @@ export default function DetalheScreen({ route }) {
   const [avaliacoes, setAvaliacoes] = useState([]);
 
   useEffect(() => {
-    buscarProduto(produtoId).then(setProduto);
-    listarAvaliacoes(produtoId).then(setAvaliacoes);
+    buscarProduto(produtoId).then(setProduto).catch(console.error);
+    listarAvaliacoes(produtoId).then(setAvaliacoes).catch(console.error);
 
     // atualiza o preco enquanto a tela esta aberta
-    setInterval(() => {
-      buscarProduto(produtoId).then(setProduto);
+    const intervalo = setInterval(() => {
+      buscarProduto(produtoId).then(setProduto).catch(() => {});
     }, INTERVALO_ATUALIZACAO);
+
+    // limpeza: para o timer quando a tela fecha
+    return () => clearInterval(intervalo);
   }, [produtoId]);
 
   if (!produto) return <ActivityIndicator style={styles.container} />;
